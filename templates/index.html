@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Credit Card Loan Approval</title>
+
+  <!-- Emoji favicon: shows a 💳 in the browser tab, no file needed -->
+  <link rel="icon"
+        href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💳</text></svg>" />
+
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>💳 Credit Card Loan Approval</h1>
+      <p>Fill in applicant details to check approval status</p>
+    </header>
+
+    <form id="loanForm">
+      <div class="grid">
+        <div class="field">
+          <label for="age">Age</label>
+          <input type="number" id="age" name="age" value="30" min="18" max="100" required />
+        </div>
+
+        <div class="field">
+          <label for="annual_income">Annual Income ($)</label>
+          <input type="number" id="annual_income" name="annual_income"
+                 value="60000" min="0" step="1000" required />
+        </div>
+
+        <div class="field">
+          <label for="credit_score">Credit Score (300–850)</label>
+          <input type="number" id="credit_score" name="credit_score"
+                 value="700" min="300" max="850" required />
+        </div>
+
+        <div class="field">
+          <label for="loan_amount">Loan Amount ($)</label>
+          <input type="number" id="loan_amount" name="loan_amount"
+                 value="15000" min="0" step="500" required />
+        </div>
+
+        <div class="field">
+          <label for="loan_term">Loan Term (months)</label>
+          <select id="loan_term" name="loan_term" required>
+            <option value="12">12</option>
+            <option value="24">24</option>
+            <option value="36" selected>36</option>
+            <option value="48">48</option>
+            <option value="60">60</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="employment_years">Employment Years</label>
+          <input type="number" id="employment_years" name="employment_years"
+                 value="5" min="0" max="60" required />
+        </div>
+
+        <div class="field">
+          <label for="existing_debt">Existing Debt ($)</label>
+          <input type="number" id="existing_debt" name="existing_debt"
+                 value="10000" min="0" step="500" required />
+        </div>
+
+        <div class="field">
+          <label for="num_credit_cards">Number of Credit Cards</label>
+          <input type="number" id="num_credit_cards" name="num_credit_cards"
+                 value="3" min="0" max="30" required />
+        </div>
+
+        <div class="field">
+          <label for="num_late_payments">Number of Late Payments</label>
+          <input type="number" id="num_late_payments" name="num_late_payments"
+                 value="0" min="0" max="50" required />
+        </div>
+
+        <div class="field">
+          <label for="dependents">Dependents</label>
+          <input type="number" id="dependents" name="dependents"
+                 value="1" min="0" max="20" required />
+        </div>
+
+        <div class="field">
+          <label for="has_mortgage">Has Mortgage?</label>
+          <select id="has_mortgage" name="has_mortgage">
+            <option value="0" selected>No</option>
+            <option value="1">Yes</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="has_default_history">Has Default History?</label>
+          <select id="has_default_history" name="has_default_history">
+            <option value="0" selected>No</option>
+            <option value="1">Yes</option>
+          </select>
+        </div>
+      </div>
+
+      <button type="submit" id="submitBtn">Check Approval</button>
+    </form>
+
+    <div id="result" class="result hidden"></div>
+  </div>
+
+  <script src="/static/script.js"></script>
+</body>
+</html>
